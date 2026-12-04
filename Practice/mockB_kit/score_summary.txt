@@ -1,0 +1,7 @@
+Total records: 29
+Different modules: 4
+Mean Score: 70.93
+Median Score: 72.00
+Population Standard deviation: 14.73
+Minimum Score: 36
+Maximum Score: 97
