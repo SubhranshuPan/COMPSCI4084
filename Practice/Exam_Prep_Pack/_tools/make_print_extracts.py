@@ -4,8 +4,10 @@ Cut the NEW pages out of the PDFs in PDF_Print/ into three small print bundles
 source document and page number so loose sheets slot into your old printouts.
 
 Setup (once):  pip install pypdf
-Run:           python make_print_extracts.py
+Run:           python make_print_extracts.py            (all bundles)
+               python make_print_extracts.py Print_4    (only bundles whose name matches)
 """
+import sys
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -27,6 +29,10 @@ BUNDLES = {
     "Print_3_CheatSheet_v2_and_PyTorch_T7_new_pages.pdf": [
         ("Exam_Day_Cheat_Sheet", "CHEAT SHEET v2 (replaces v1)", [1, 2, 3, 4]),
         ("T7_PyTorch_Basics", "T7 PyTorch", [1] + list(range(6, 12)) + list(range(15, 18))),
+    ],
+    "Print_4_Java_CheatSheet_p5-6_and_TestDayCard_p3.pdf": [
+        ("Exam_Day_Cheat_Sheet", "CHEAT SHEET Part 2 Java+Unix", [5, 6]),
+        ("Test_Day_Card_60_Minutes", "TEST-DAY CARD Part B", [3]),
     ],
 }
 
@@ -57,7 +63,10 @@ def stamp(page, text):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    wanted = sys.argv[1:]
     for out_name, parts in BUNDLES.items():
+        if wanted and not any(w in out_name for w in wanted):
+            continue
         writer = PdfWriter()
         total = 0
         for stem, label, pages in parts:
@@ -66,8 +75,12 @@ if __name__ == "__main__":
             for n in pages:
                 page = reader.pages[n - 1]
                 note = ("replaces old page 1" if n == 1 else "file BEHIND your old copy, in order")
-                if stem == "Exam_Day_Cheat_Sheet":
+                if stem == "Exam_Day_Cheat_Sheet" and n <= 4:
                     note = "NEW VERSION: throw away the old cheat sheet"
+                elif stem == "Exam_Day_Cheat_Sheet":
+                    note = "NEW Java pages: file BEHIND cheat sheet p4 (p1-4 unchanged)"
+                elif stem == "Test_Day_Card_60_Minutes":
+                    note = "NEW Java page: file BEHIND card p2 (p1-2 unchanged)"
                 stamp(page, f"{label} - page {n} of {len(reader.pages)} - NEW: {note}")
                 writer.add_page(page)
                 if first is None:

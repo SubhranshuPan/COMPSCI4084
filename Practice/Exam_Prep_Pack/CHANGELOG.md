@@ -2,6 +2,13 @@
 
 *Version 1 PDFs were printed before the instructor's checklist arrived. This list says exactly what changed so you can reprint only what you need. Page numbers refer to the NEW PDFs in `PDF_Print/`.*
 
+## Update 3 - Java and Unix added (December final)
+- **New (print):** `4084_Java_Exam_Notes` (8 pages, sections J0-J14) and `4084_EXAM_INDEX` (4 pages, quick-find for Python and Java, with page numbers).
+- **Exam_Day_Cheat_Sheet:** 4 -> 6 pages. Pages 1-4 (Python) are **unchanged**; pages 5-6 are new (Java classes, enum, exceptions, collections, Random/Scanner, `.sh`, errors, checklist). Print only pages 5-6.
+- **Test_Day_Card_60_Minutes:** 2 -> 3 pages. Pages 1-2 are **unchanged**; page 3 is new (Part B: Java final rules, plan, checklist). Print only page 3.
+- **Print_New_Pages/Print_4_Java_CheatSheet_p5-6_and_TestDayCard_p3.pdf:** exactly those 3 new pages, stamped.
+- Fixed in the Java notes: J11 now points to `timed_java/trading/` for the full tested solution.
+
 ## Update 2 - after the instructor's test-logistics message
 - **New:** `Test_Day_Card_60_Minutes` (print, 2 pages): the instructor's rules, a 60-minute plan, the two ways to produce the single `.py` (all-in-Jupyter vs paste Task 3), a file skeleton, a last-4-minutes checklist.
 - **Changed (study material, no need to reprint):** the mid-term test is **1 hour**, not 2: `00_Exam_Pattern_Analysis` section 7, the time lines in Mock A/B/C papers and `README_How_to_use_mocks`, and the time plan at the top of `P1`. P1's note and the pattern analysis now say the PyTorch task may be the **2024 sigmoid network or the regression one**; prepare both, follow the paper exactly.

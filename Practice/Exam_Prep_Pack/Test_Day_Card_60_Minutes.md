@@ -93,3 +93,41 @@ torch.manual_seed(42)                     # seed BEFORE data and model
 - [ ] a comment starts every task/sub-task in the paper's wording; every answer **printed** with a label; every plot has title + both axis labels
 - [ ] shapes printed (`df.shape`, `X.shape`, `y.shape`); seed set before the data AND the model
 - [ ] **uploaded before minute 56**, and the page shows the correct file name
+
+<div class="pb"></div>
+
+# TEST-DAY CARD - PART B: Java + Unix final
+
+*Part A (pages 1-2) is the Python mid-term test. Part B is for the Java final. Read the exam paper for the time limit, the exact file names and the upload method: they are not on this card.*
+
+## B1. Rules (from the instructor, as noted in `4084_Java_Exam_Notes`)
+
+| Topic | Rule |
+|---|---|
+| Editor | VS Code with **AI OFF**. Source Actions (Generate Constructors, Getters and Setters, hashCode() and equals(), toString()) are still allowed |
+| Project | Start a **NEW Java project**; put the code in **packages** (the package name the task gives, e.g. `trading`) |
+| Upload | The correct **`.java`** files with the exact names asked for (never `.class`), plus the **`.sh`** file for the Unix part |
+
+## B2. Before you start
+
+- [ ] Switch OFF every AI helper (Copilot, chat panels, extensions).
+- [ ] New folder, create `src/<package>/` (folder name = package name). Check a tiny `Main` runs, so you know the Java setup works **before** the real work.
+- [ ] Notes on the desk: this card, Cheat Sheet **Part 2** (pages 5-6), `4084_Java_Exam_Notes`, the quick-find index.
+- [ ] Write down the lab-sheet `USER` and `HOST` for `scp` (not stored in these notes).
+
+## B3. Plan (a recommendation, scale it to the time on the paper)
+
+1. Read ALL tasks. Underline exact class names, method names and signatures, the `toString` example, and which file holds what.
+2. Write the **simplest class first** (enum or plain data class), then the classes that use it. Compile after EVERY class (Problems panel empty).
+3. Write the `.sh` script before the last 10 minutes; it is quick marks. Make it executable and run it once.
+4. Test with a small `main`: one normal case and one failure case per class. Then re-read the task once for anything the tests do not check.
+5. **Upload early** with the exact file names, then use spare time only for fixes.
+
+## B4. Last 4 minutes checklist
+
+- [ ] same `package` line in every file; file name = class name = name in the task; **no compile errors**
+- [ ] method names, parameter order and return types match the task word for word
+- [ ] `equals` and `hashCode` use the fields the task names; `toString` matches the example exactly (spaces, case, plural)
+- [ ] exceptions: right type, a message, and `throws` if it is a checked exception
+- [ ] `.sh` runs (`chmod +x`, then `./name.sh arg`); upload the `.java` files and the `.sh`; check the upload page shows the right names
+

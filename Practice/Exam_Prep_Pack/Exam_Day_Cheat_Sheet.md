@@ -232,3 +232,127 @@ and / or / not      == (compare) vs = (assign)       lst[1:4]  s[::-1]   len(x)
 - [ ] every chart: title + both axis labels - every answer printed with a label
 - [ ] shapes printed (`df.shape`, `X.shape`, `y.shape`); seed on the first torch line
 - [ ] comments quote the question; names exact; file named as the paper says; saved and uploaded
+
+<div class="pb"></div>
+
+<style>.j2 pre{font-size:7.4pt} .j2 p,.j2 li{font-size:9.4pt} .j2 .highlight{page-break-inside:avoid}</style>
+<div class="j2" markdown="1">
+
+# CHEAT SHEET PART 2 - JAVA + UNIX (pages 5-6)
+
+*VS Code with AI OFF (Source Actions allowed), NEW project, code in packages, upload the exact `.java` files and the `.sh`. Details: `4084_Java_Exam_Notes` (J0-J14). Code compiled with javac 17.*
+
+Compile all: `javac -d out src/demo/*.java` (folder `src/demo` = package `demo`). Run: `java -cp out demo.Main` (package.Class). Upload: `scp hello.sh USER@HOST:~/` (USER, HOST: lab sheet).
+
+## JA. A class from a description (J1-J3, J5)
+
+```java
+package demo;                                   // SAME package line in EVERY file; file Item.java = class Item
+import java.util.Objects;
+
+public class Item {
+    private final String name;                  // final = set once, NO setter
+    private int qty;                            // not final = setter allowed
+    public Item(String name, int qty) {         // constructor sets EVERY field
+        this.name = name;
+        setQty(qty);                            // reuse the setter: validation lives in ONE place
+    }
+    public String getName() { return name; }    // getters: getX(), boolean isX()
+    public int getQty() { return qty; }
+    public void setQty(int qty) {
+        if (qty < 0) throw new IllegalArgumentException("qty must be >= 0: " + qty);
+        this.qty = qty;
+    }
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Item other = (Item) o;
+        return qty == other.qty && Objects.equals(name, other.name);   // doubles: Double.compare(a, b) == 0
+    }
+    @Override public int hashCode() { return Objects.hash(name, qty); }   // SAME fields as equals
+    @Override public String toString() { return qty + (qty == 1 ? " item " : " items ") + name; }
+}
+```
+
+## JB. Enum, checked exception, abstract class (J4, J8, J9)
+
+```java
+package demo;
+public enum Level { LOW, MEDIUM, HIGH }         // values()  valueOf("LOW")  ordinal()  use ==
+```
+
+```java
+package demo;
+public class FundsException extends Exception {                 // checked: callers MUST catch or declare
+    public FundsException(String message) { super(message); } }
+```
+
+```java
+package demo;
+public abstract class Shape {                                   // cannot do new Shape()
+    protected Shape(String label) { }                           // subclass calls super("Circle") FIRST
+    public abstract double area();                              // every subclass MUST implement
+}   // Circle: extends Shape, super("Circle") first, @Override area()
+```
+
+## JC. Unix `.sh` script (J13)
+
+```bash
+#!/bin/bash
+name=$1; count=${2:-3}                      # $1 first argument, ${2:-3} second with default 3
+if [ -z "$name" ]; then echo "usage: $0 NAME [COUNT]"; exit 1; fi
+for i in $(seq 1 "$count"); do echo "Hello $name ($i)"; done
+total=0; for f in *.txt; do [ -e "$f" ] || continue; total=$((total + $(wc -l < "$f"))); done
+echo "lines: $total"                         # chmod +x hello.sh  then  ./hello.sh Som 2
+```
+
+## JD. Collections, Random, Scanner, try/catch (J7, J8, J10)
+
+```java
+package demo;
+import java.util.*;
+
+public class Snippets {
+    static void spend(int gems, int amount) throws FundsException {      // "throws" because checked
+        if (amount > gems) throw new FundsException("need " + amount + " have " + gems);
+    }
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>();          // declare with the interface, create with the class
+        names.add("Mei"); names.add(0, "Zoe");           // .get(i)  .size()  .contains(x)
+        names.remove("Mei"); names.remove(0);            // by VALUE, then by INDEX
+        Set<String> seen = new HashSet<>(List.of("a", "b", "a"));        // no duplicates: size 2
+        Map<String, Integer> counts = new HashMap<>();
+        for (String w : new String[]{"x", "y", "x"}) counts.merge(w, 1, Integer::sum);  // or getOrDefault
+        for (Map.Entry<String, Integer> e : counts.entrySet())
+            System.out.println(e.getKey() + "=" + e.getValue());
+        List<Integer> nums = new ArrayList<>(List.of(5, 2, 9));
+        Collections.sort(nums); nums.sort(Comparator.reverseOrder());    // by field: see J7
+        Random rand = new Random();
+        int die = rand.nextInt(6) + 1;                                   // nextInt(n) = 0..n-1, so +1 for 1..n
+        Level l = Level.values()[rand.nextInt(Level.values().length)];   // random enum constant
+        Scanner in = new Scanner(System.in);                             // after nextInt() call nextLine()
+        try {
+            spend(3, 10);
+        } catch (FundsException e) {                                     // specific first; A | B e ok
+            System.out.println("Cannot: " + e.getMessage());
+        } finally { System.out.println("always runs"); }
+        try { Integer.parseInt("12x"); } catch (NumberFormatException e) { System.out.println("not a number"); }
+        System.out.printf("%.2f %d %s %5d%n", 3.14159, 7, "txt", 42);   // s.equals(t) never ==   s.split(",")
+    }
+}
+```
+
+## JE. Java error -> fix, and the last 10 minutes
+
+| You see | Fix |
+|---|---|
+| `class X is public, should be declared in a file named X.java` | file name = class name |
+| `cannot find symbol` | typo, missing `import`, wrong case, or missing `package` |
+| `unreported exception X; must be caught or declared` | `try/catch` or add `throws X` |
+| `lossy conversion from double to int` / `non-static ... static context` | cast `(int) x` / create an object first |
+| `Could not find or load main class` | `java -cp out package.Class` |
+
+- [ ] same `package` line everywhere, file names as the task says, Problems panel empty; method names, parameters and return types match the task
+- [ ] `equals`/`hashCode` use the named fields, `toString` matches the example; one normal and one failure run tested; upload `.java` (not `.class`) and the `.sh`
+
+</div>
