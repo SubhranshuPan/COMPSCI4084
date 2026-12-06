@@ -13,7 +13,7 @@ public class Drills {
         
         public Pet(String name, int age) {
             this.name = name;
-            this.age = age;
+            setAge(age);
         }
         public int getAge() { return age; }                   
         public void setAge(int age) {
@@ -87,15 +87,15 @@ public class Drills {
     public static class Wallet {
         private int gems;
         private final Map<String, Integer> items = new HashMap<>();
-        public Wallet(int gems) { this.gems = gems; }                          // TODO
-        public int getGems() { return gems; }                  // TODO
-        public int count(String item) { return items.getOrDefault(item, 0); }         // TODO 0 if never bought
+        public Wallet(int gems) { this.gems = gems; }                          
+        public int getGems() { return gems; }                  
+        public int count(String item) { return items.getOrDefault(item, 0); }         
         public boolean buy(String item, int price) {
             if (gems < price) return false;
             gems -= price;
             items.merge(item, 1, Integer::sum);
             return true;
-        }     
+        }              
     }
 
     // D9 [4 min] New list sorted by length, then alphabetically. The input list must NOT change.
@@ -111,6 +111,5 @@ public class Drills {
         int sum = 0;
         for (int n : nums) sum += n;
         return (double) sum / nums.size();
-
     }
 }

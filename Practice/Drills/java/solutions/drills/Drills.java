@@ -1,4 +1,4 @@
-package drills;
+package solutions.drills;
 
 import java.util.*;
 
