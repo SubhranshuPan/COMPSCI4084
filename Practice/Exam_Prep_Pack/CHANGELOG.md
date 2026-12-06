@@ -2,6 +2,12 @@
 
 *Version 1 PDFs were printed before the instructor's checklist arrived. This list says exactly what changed so you can reprint only what you need. Page numbers refer to the NEW PDFs in `PDF_Print/`.*
 
+## Update 4 - Java past-paper solutions
+- **New (print):** `P5_Java_Papers_Solutions` (11 pages): the Java parts of the **2021 Trading** paper (Goods, Trade, Citizen, Trader, Trade.execute) and the **December 2024 Pet care** paper (Animal, Enclosure, PetService), each with the task table, an analogy, the full code, "what to notice", and a "where marks are lost" table. Section C: words in the task -> code, the check-first rule, "what if the question changes", how to practise.
+- **Tested code:** `Practice/Solutions_java/` (`./run.sh`): 23 checks for Trading and 40 for Pet care, all pass.
+- The 2024 paper gave `AnimalSize` and a skeleton `Animal`; they are not in the paper file, so P5 assumes the order SMALL, MEDIUM, LARGE.
+- Staple after the Java notes (J). Nothing else changed.
+
 ## Update 3 - Java and Unix added (December final)
 - **New (print):** `4084_Java_Exam_Notes` (8 pages, sections J0-J14) and `4084_EXAM_INDEX` (4 pages, quick-find for Python and Java, with page numbers).
 - **Exam_Day_Cheat_Sheet:** 4 -> 6 pages. Pages 1-4 (Python) are **unchanged**; pages 5-6 are new (Java classes, enum, exceptions, collections, Random/Scanner, `.sh`, errors, checklist). Print only pages 5-6.

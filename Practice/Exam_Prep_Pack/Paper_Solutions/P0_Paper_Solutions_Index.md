@@ -7,6 +7,7 @@
 | P2 | 2021 Registration | DB + validation | GUI removed; logic reusable (console version provided) |
 | P3 | 2022 Bus fare | DB + fare rule | GUI removed; logic reusable |
 | P4 | 2023 Library + "ChatGPT" | DB + validation + text parsing | GUI removed; logic reusable |
+| **P5** | **Java parts: 2021 Trading + Dec 2024 Pet care** | classes, enum, validation, `equals`/`hashCode`, check-then-change, exceptions | **Java final (December).** 11 p, tested code in `Practice/Solutions_java/` |
 
 **All runnable solutions live in `Practice/Solutions_py/`:**
 
